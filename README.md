@@ -23,3 +23,15 @@ $ pip install -r requirements.txt
 ```bash 
 $ cp .env.example .env
 ```
+
+3- Run FastAPI server
+```bash 
+$ uvicorn main:app --reload --host 0.0.0.0 --port 5000
+```
+
+
+
+
+## POSTMAN Collection
+
+Download the Postman collection from [assets/mini-rag-app.postman_collection.json](./assets/mini-rag-app.postman_collection.json)
