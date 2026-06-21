@@ -1,6 +1,6 @@
 
 
-from pydantic import BaseModel ,Field , field_validator
+from pydantic import BaseModel ,Field , ConfigDict
 from typing import Optional
 from bson.objectid import ObjectId
 
@@ -8,7 +8,13 @@ from bson.objectid import ObjectId
 
 
 class DataChunk(BaseModel):
-    _id :Optional[ObjectId]
+    model_config = ConfigDict(
+        populate_by_name=True,
+        arbitrary_types_allowed=True,
+                    )
+    
+    
+    id: Optional[ObjectId] = Field(default=None, alias="_id")
     
     chunk_text :str= Field(..., min_length=1)
     chunk_metadata : dict 
@@ -18,5 +24,5 @@ class DataChunk(BaseModel):
     
     
     
-    class Config :
-        arbitrary_types_allowed = True
+    # class Config :
+    #     arbitrary_types_allowed = True

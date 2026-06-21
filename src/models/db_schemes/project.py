@@ -1,11 +1,17 @@
 
-from pydantic import BaseModel ,Field , field_validator
+from pydantic import BaseModel ,Field , field_validator ,ConfigDict
 from typing import Optional
 from bson.objectid import ObjectId
 
 class Project(BaseModel) :
+    model_config = ConfigDict(
+        populate_by_name=True,
+        arbitrary_types_allowed=True,
+                    )
     
-    _id : Optional[ObjectId]
+    
+    id: Optional[ObjectId] = Field(default=None, alias="_id")
+    # _id : Optional[ObjectId]  
     project_id :str = Field(..., min_length=1)
     
     @field_validator('project_id')
@@ -17,6 +23,7 @@ class Project(BaseModel) :
         return value
     
     
-    class Config :
-        arbitrary_types_allowed = True
-        
+    # class Config :
+    #     arbitrary_types_allowed = True
+    #     # populate_by_name=True,
+       
