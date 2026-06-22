@@ -22,7 +22,7 @@ data_router = APIRouter(
 async def upload_data(request : Request ,project_id :str ,file :UploadFile ,
                       app_settings :Settings = Depends(get_settings)):
     
-    projcet_model = ProjectModel(
+    projcet_model = await ProjectModel.create_instance(
         db_client = request.app.db_client
     )
     
@@ -74,7 +74,7 @@ async def process_endpoint(request :Request ,project_id :str , process_request :
     do_reset = process_request.do_reset
     
     
-    projcet_model = ProjectModel(
+    projcet_model = await ProjectModel.create_instance(
         db_client = request.app.db_client
     )
     
@@ -112,7 +112,7 @@ async def process_endpoint(request :Request ,project_id :str , process_request :
         for i,chunk in enumerate(file_chunks)
     ]
     
-    chunk_model = ChunkModel(db_client = request.app.db_client)
+    chunk_model = await ChunkModel.create_instance(db_client = request.app.db_client)
     
     if do_reset ==1 :
         _ = await chunk_model.delete_chunks_by_project_id(project_id=project.id)
