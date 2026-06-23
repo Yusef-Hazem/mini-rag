@@ -7,7 +7,10 @@ class ResponseSignal (Enum) :
     FILE_SIZE_EXCEEDED = "file_size_exceeded"
     FILE_UPLOAD_SUCCESS = 'file_uploaded_success'
     FILE_UPLOAD_FAILED = 'file_upload_failed'
+    FIEL_ID_ERROR = "not_find_file_id "
     
     PROCESSING_SUCCESS ="processing_success"
     PROCESSING_FAILED ='processing_failed'
     
+    
+    NO_FILES_ERROR = "not_found_files"
