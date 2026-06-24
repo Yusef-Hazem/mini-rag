@@ -5,14 +5,29 @@ class Settings(BaseSettings) :
     
     PROJECT_NAME : str
     PROJECT_VERSION :str
-    KEY : str
-    
+  
     FILE_ALLOWED_TYPES : list
     FILE_MAX_SIZE :int
     FILE_DEFAULT_CHUNK_SIZE : int
     
     MONGODB_URL :str
     MONGODB_DATABASE :str
+    
+    
+    GENERATION_BACKEND :str
+    EMBEDDING_BACKEND :str
+    OPENAI_API_KEY : str
+    OPENAI_API_URL : str
+    COHERE_API_KEY : str
+
+    GENERATION_MODEL_ID : str
+    EMBEDDING_MODEL_ID : str
+    EMBEDDING_MODEL_SIZE : int
+
+    DEFAULT_INPUT_MAX_CHARS : int
+    DEFAULT_GENERATION_MAX_OUTPUT_TOKENS : int 
+    DEFAULT_GENERATION_TEMPERATURE : float
+
     
     class Config:
         env_file ='.env'
